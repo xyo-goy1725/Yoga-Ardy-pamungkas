@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini CMS Admin — Shokunin Zodchiy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body id="admin-page">
+  <div class="ambient-glow ambient-glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-bottom" aria-hidden="true"></div>
+
+  <header id="admin-header">
+    <nav id="admin-nav" class="container">
+      <span id="admin-brand" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </span>
+        <span>Mini CMS &mdash; Shokunin Zodchiy</span>
+      </span>
+
+      <div id="admin-nav-actions" class="nav-actions">
+        <a href="index.html" id="back-to-public-link" class="btn btn-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          <span>Kembali ke Portofolio</span>
+        </a>
+        <button type="button" id="logout-btn" class="btn btn-danger" hidden>Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="admin-main" class="container">
+    <!-- Section Login (Tampil jika BELUM login) -->
+    <section id="login-section" class="admin-panel login-panel">
+      <span class="pill-badge">Akses Terbatas</span>
+      <h1 id="login-heading">Login Admin</h1>
+      <p id="login-subtitle" class="muted-text">
+        Masuk untuk mengelola konten portofolio.
+      </p>
+
+      <form id="login-form" class="stacked-form">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            placeholder="admin@shokunin.local"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input
+            type="password"
+            id="login-password"
+            name="password"
+            placeholder="Masukkan password"
+            required
+          />
+        </div>
+
+        <p id="login-error" class="error-message" hidden></p>
+
+        <button type="submit" id="login-submit-btn" class="btn btn-primary">
+          <span>Masuk ke Dashboard</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+      </form>
+
+      <p id="dummy-auth-hint" class="small-note">
+        Mode uji lokal (sebelum integrasi Supabase): gunakan email
+        <code>admin@shokunin.local</code> dan password <code>admin123</code>.
+      </p>
+    </section>
+
+    <!-- Dashboard Mini CMS (Tampil jika SUDAH login) -->
+    <section id="cms-dashboard" class="cms-dashboard" hidden>
+      <div id="cms-topbar" class="cms-topbar">
+        <div>
+          <span class="pill-badge">Panel Pengelola</span>
+          <h1 id="cms-heading">Dashboard Mini CMS</h1>
+          <p id="cms-user-info" class="muted-text">Masuk sebagai Admin</p>
+        </div>
+      </div>
+
+      <div class="cms-layout">
+        <!-- Form Tambah Konten (Create) -->
+        <section id="add-content-section" class="admin-panel">
+          <h2 id="add-content-heading">Tambah Konten Baru</h2>
+          <form id="add-content-form" class="stacked-form">
+            <div class="form-group">
+              <label for="content-title">Judul</label>
+              <input
+                type="text"
+                id="content-title"
+                name="title"
+                placeholder="Contoh: Prototipe Sistem Turn-Based Guard Break"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="content-category">Kategori</label>
+              <input
+                type="text"
+                id="content-category"
+                name="category"
+                list="category-suggestions"
+                placeholder="Contoh: Game Script atau Fotografi"
+                required
+              />
+              <datalist id="category-suggestions">
+                <option value="Game Script"></option>
+                <option value="Battle Mechanics"></option>
+                <option value="Fotografi"></option>
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <label for="content-image-url">URL Gambar (Opsional)</label>
+              <input
+                type="url"
+                id="content-image-url"
+                name="image_url"
+                placeholder="https://contoh.com/gambar.jpg"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="content-summary">Ringkasan Singkat</label>
+              <textarea
+                id="content-summary"
+                name="summary"
+                rows="2"
+                placeholder="Ringkasan 1-2 kalimat untuk kartu portofolio..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="content-body">Isi Lengkap</label>
+              <textarea
+                id="content-body"
+                name="content"
+                rows="6"
+                placeholder="Ceritakan proses belajar, kode/mekanik, atau teknik fotografi..."
+                required
+              ></textarea>
+            </div>
+
+            <p id="add-content-feedback" class="status-message" hidden></p>
+
+            <button type="submit" id="add-content-btn" class="btn btn-primary">
+              <span>Simpan Konten</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </form>
+        </section>
+
+        <!-- Daftar Kelola & Hapus Konten (Read & Delete) -->
+        <section id="manage-content-section" class="admin-panel">
+          <h2 id="manage-content-heading">Daftar Konten</h2>
+          <p id="admin-list-status" class="status-message" hidden></p>
+
+          <div class="table-wrapper">
+            <table id="admin-content-table" class="admin-table">
+              <thead>
+                <tr>
+                  <th>Judul</th>
+                  <th>Kategori</th>
+                  <th>Ringkasan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-content-list"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
